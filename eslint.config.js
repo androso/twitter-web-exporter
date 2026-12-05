@@ -11,6 +11,6 @@ export default tseslint.config(
     files: ['**/*.ts', '**/*.tsx'],
   },
   {
-    ignores: ['dist', 'node_modules'],
+    ignores: ['dist', 'dist-webextension', 'node_modules'],
   },
 );

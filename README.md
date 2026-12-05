@@ -44,6 +44,24 @@
 1. Install the browser extension [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/)
 2. Click [HERE](https://github.com/prinsss/twitter-web-exporter/releases/latest/download/twitter-web-exporter.user.js) to install the user script
 
+### Browser extension for the "Wrong execution context" error
+
+If the userscript shows the panel but captures nothing and logs [this error](https://github.com/prinsss/twitter-web-exporter/issues/156), try the standalone WebExtension build. The browser runs it in the same JavaScript context as the page at document start. It does not require a script manager, changes to CSP, or remote script dependencies.
+
+From this checkout, build the extension with:
+
+```sh
+bun install --frozen-lockfile
+bun run build:webextension
+```
+
+1. Disable the Twitter Web Exporter userscript in your script manager to avoid running both versions together.
+2. **Chrome 111+:** open `chrome://extensions`, enable Developer mode, click **Load unpacked**, and select `dist-webextension`.
+3. **Firefox 128+:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `dist-webextension/manifest.json`. Reload the temporary add-on after restarting Firefox.
+4. Reload X and open a timeline or a profile. The relevant capture count should increase as the page loads data. Use the cat button on the page to open the panel; the standalone build does not add a userscript-manager menu.
+
+The regular userscript build is still available through `bun run build`.
+
 ## Usage
 
 Once the script is installed, you can find a floating panel on the left side of the page. Click the 🐈 Cat button to close the panel or open it again. You can also open the control panel by clicking the Tampermonkey/Violentmonkey icon in the browser menu bar and then selecting it from the script menu.

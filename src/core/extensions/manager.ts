@@ -140,7 +140,10 @@ export class ExtensionManager {
 
     logger.info('Hooked into XMLHttpRequest');
 
-    // Check for current execution context.
+    // In the native build, the browser places the script in MAIN directly.
+    if (import.meta.env.MODE === 'webextension') return;
+
+    // Check the userscript manager's execution context.
     // The `webpackChunk_twitter_responsive_web` is injected by the Twitter website.
     // See: https://violentmonkey.github.io/posts/inject-into-context/
     setTimeout(() => {
